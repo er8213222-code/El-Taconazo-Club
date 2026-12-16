@@ -169,7 +169,7 @@ $('whatsapp').onclick=()=>{
  if(!selected||!selected.telefono){status('detailStatus','Primero registra el teléfono del socio.');return}
  const phone='52'+String(selected.telefono).replace(/\D/g,'');
  const code=cardId(selected)||'pendiente de asignar';
- const message='¡Hola, '+(selected.nombre||'')+'! 👋\\n\\nTe contactamos de EL TACONAZO CLUB para confirmar la activación de tu tarjeta de socio '+code+'.\\n\\n¿Reconoces este registro y deseas activar tu tarjeta?\\n\\nResponde: SÍ, QUIERO ACTIVARLA\\nO: NO SOY YO\\n\\nSi no reconoces este registro, no compartas datos personales y avísanos por este medio. ¡Gracias por formar parte del Club! 🌮';
+ const message='¡Hola, '+(selected.nombre||'')+'! 👋\n\nTe contactamos de EL TACONAZO CLUB para confirmar la activación de tu tarjeta de socio '+code+'.\n\n¿Reconoces este registro y deseas activar tu tarjeta?\n\nResponde: SÍ, QUIERO ACTIVARLA\nO: NO SOY YO\n\nSi no reconoces este registro, no compartas datos personales y avísanos por este medio. ¡Gracias por formar parte del Club! 🌮';
  const url='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
  window.open(url,'_blank','noopener,noreferrer');
  status('detailStatus','Mensaje preparado. Verifica el chat y envíalo desde WhatsApp Business.',true);
