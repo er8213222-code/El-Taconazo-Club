@@ -3,43 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#b00000">
+<meta name="theme-color" content="#ffffff">
 <title>Consulta tus puntos | EL TACONAZO CLUB</title>
 <style>
-:root{--red:#b00000;--deep:#760000;--yellow:#ffd21c;--cream:#fff1a6}
+:root{--red:#b00000;--red-dark:#850000;--line:#f0caca;--soft:#fff7f7}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:28px 16px;background:linear-gradient(145deg,var(--red),var(--deep));font-family:Arial,Helvetica,sans-serif;color:var(--yellow);display:grid;place-items:center}
-main{width:min(520px,100%);border:2px solid rgba(255,210,28,.75);border-radius:24px;padding:28px 22px;background:rgba(70,0,0,.22);box-shadow:0 18px 55px #35000066;text-align:center}
-.brand{font-size:.78rem;letter-spacing:.22em;font-weight:800;color:var(--cream);margin:0 0 10px}
-h1{font-size:clamp(1.8rem,7vw,2.6rem);line-height:1.05;margin:0 0 8px}
-.sub{margin:0 0 24px;color:var(--cream)}
-.number{display:inline-block;border:1px solid var(--yellow);border-radius:999px;padding:6px 14px;font-weight:700;margin-bottom:18px}
-.name{font-size:1.45rem;font-weight:800;margin:0 0 22px;color:white}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left}
-.stat{padding:16px;border-radius:15px;background:#fff1a6;color:#650000}
-.stat span{display:block;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
-.stat strong{display:block;font-size:2rem;line-height:1.15;margin-top:5px}
-.reward{margin-top:14px;padding:17px;border-radius:15px;background:var(--yellow);color:#650000;font-weight:800}
-.reward small{display:block;font-size:.78rem;margin-bottom:4px}
-.note{font-size:.85rem;line-height:1.5;color:var(--cream);margin:20px 0 0}
-footer{font-size:.75rem;color:var(--cream);margin-top:20px;letter-spacing:.08em}
-@media(max-width:360px){main{padding:22px 15px}.stat{padding:12px}.stat strong{font-size:1.7rem}}
+body{margin:0;min-height:100vh;padding:30px 18px;background:#fff;font-family:Arial,Helvetica,sans-serif;color:var(--red);display:flex;justify-content:center;align-items:center}
+main{width:min(440px,100%);text-align:center}
+h1{font-size:clamp(1.8rem,7vw,2.35rem);line-height:1.12;margin:0 0 28px;font-weight:800;color:var(--red)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{border:2px solid var(--line);border-radius:18px;padding:22px 12px;background:var(--soft);min-width:0}
+.label{font-size:.82rem;line-height:1.2;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin:0 0 12px}
+.value{font-size:clamp(2.5rem,10vw,3.4rem);line-height:1;font-weight:900;margin:0;color:var(--red-dark)}
+.more{margin-top:15px;border:0;border-radius:999px;background:var(--red);color:#fff;font-size:.9rem;font-weight:800;padding:10px 20px;cursor:pointer}
+.more:focus-visible{outline:3px solid #e6a400;outline-offset:3px}
+.details{margin-top:14px;padding:15px;border:1.5px solid var(--line);border-radius:14px;background:#fff7f7;color:var(--red-dark);font-weight:700}
+.details[hidden]{display:none}
+.details p{margin:0}
+.name{margin:34px 0 0;font-size:1.25rem;font-weight:800;color:var(--red)}
+@media(max-width:340px){body{padding:22px 12px}.cards{gap:9px}.card{padding:18px 8px}.label{font-size:.72rem}.more{padding:9px 15px}}
 </style>
 </head>
 <body>
 <main>
-<p class="brand">EL TACONAZO CLUB</p>
-<h1>CONSULTA TUS PUNTOS</h1>
-<p class="sub">Tu preferencia tiene recompensa.</p>
-<div class="number">SOCIO N.º 0001</div>
-<p class="name">Jesús de la Cruz (Tilín)</p>
-<div class="stats">
-<div class="stat"><span>Puntos actuales</span><strong>30</strong></div>
-<div class="stat"><span>Visitas registradas</span><strong>3</strong></div>
+<h1>¡Hola Jesús de la Cruz!</h1>
+<div class="cards">
+<section class="card" aria-label="Puntos acumulados">
+<p class="label">Puntos acumulados</p>
+<p class="value">30</p>
+</section>
+<section class="card" aria-label="Premios disponibles">
+<p class="label">Premios</p>
+<p class="value">1</p>
+<button class="more" id="moreButton" type="button" aria-expanded="false" aria-controls="rewardDetails">Más</button>
+</section>
 </div>
-<div class="reward"><small>RECOMPENSA DISPONIBLE</small>1 TACO · 20 PUNTOS</div>
-<p class="note">Tienes 10 puntos restantes después de alcanzar esta recompensa. Para registrar compras, visitas o canjear tu premio, solicita apoyo al personal de EL TACONAZO CLUB.</p>
-<footer>PROGRAMA DE LEALTAD · EL TACONAZO CLUB</footer>
+<div class="details" id="rewardDetails" hidden>
+<p>🌮 1 taco disponible</p>
+</div>
+<p class="name">EL TACONAZO CLUB</p>
 </main>
+<script>
+const button=document.getElementById('moreButton');
+const details=document.getElementById('rewardDetails');
+button.addEventListener('click',()=>{
+  const opening=details.hidden;
+  details.hidden=!opening;
+  button.setAttribute('aria-expanded',String(opening));
+  button.textContent=opening?'Menos':'Más';
+});
+</script>
 </body>
 </html>
