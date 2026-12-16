@@ -3,183 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>Tarjetas físicas | El Taconazo Club</title>
+<meta name="theme-color" content="#171719">
+<title>Tarjetas y socios | EL TACONAZO CLUB</title>
 <style>
-:root{--red:#a91f32;--yellow:#e5b52c;--ink:#171717;--muted:#686868;--line:#e7e2dc}
-*{box-sizing:border-box}
-body{margin:0;background:#f6f5f3;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-.toolbar{max-width:980px;margin:22px auto 16px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.toolbar h1{font-size:18px;margin:0;font-weight:800;letter-spacing:.04em}
-.toolbar p{font-size:12px;color:var(--muted);margin:5px 0 0}
-button{border:0;border-radius:999px;background:var(--red);color:#fff;padding:12px 19px;font-weight:700;font-size:14px;cursor:pointer}
-main{max-width:980px;margin:0 auto;padding:0 18px 36px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}
-.card-shell{background:#fff;border:1px solid #e9e5df;border-radius:14px;padding:14px;box-shadow:0 5px 18px #1717170a}
-.card{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:85.6/54;background:#fff;border:1px solid #dedbd6;border-radius:3.2mm;padding:5.2% 5.5%;display:flex;flex-direction:column}
-.card:before,.card:after{content:"";position:absolute;z-index:-1;right:-17mm;bottom:-22mm;border:3.2mm solid var(--red);width:48mm;height:38mm;border-radius:50%;transform:rotate(-22deg)}
-.card:after{right:-20mm;bottom:-24mm;border-color:var(--yellow);width:44mm;height:34mm;border-width:1.5mm}
-.brand{display:flex;align-items:center;gap:9px}
-.brand-mark{width:29px;height:29px;border:2px solid var(--red);border-radius:9px;display:grid;place-items:center;color:var(--red);font-weight:900;font-size:12px;letter-spacing:-.08em}
-.brand-name{font-size:clamp(11px,2vw,16px);font-weight:900;letter-spacing:.09em;line-height:1.05}
-.brand-name span{display:block;color:var(--red);font-size:.72em;letter-spacing:.22em;margin-top:3px}
-.card-main{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1;padding:4% 0 2%}
-.member{min-width:0}
-.eyebrow{font-size:clamp(6px,1.05vw,9px);font-weight:700;color:#777;letter-spacing:.18em}
-.member-label{font-size:clamp(8px,1.25vw,11px);font-weight:800;letter-spacing:.19em;margin-top:8px;color:var(--red)}
-.member-number{font-size:clamp(27px,6.3vw,49px);line-height:.98;font-weight:900;letter-spacing:.025em;margin-top:5px;font-variant-numeric:tabular-nums}
-.member-name{font-size:clamp(8px,1.3vw,12px);font-weight:700;margin-top:7px;max-width:100%;overflow-wrap:anywhere}
-.qr-side{display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 0 28%;max-width:29%}
-.qr{width:min(100%,27mm);aspect-ratio:1;background:#fff;display:grid;place-items:center}
-.qr img,.qr canvas{width:100%!important;height:100%!important;image-rendering:pixelated}
-.qr-caption{font-size:clamp(5px,.8vw,7px);line-height:1.2;text-align:center;color:#666;letter-spacing:.08em;font-weight:700}
-.card-foot{display:flex;align-items:center;gap:5px;min-height:13px}
-.shield{width:17px;height:19px;flex:0 0 auto}
-.fresh{font-size:clamp(5px,.8vw,7px);font-weight:800;letter-spacing:.1em;color:#57514a;line-height:1.1}
-.fresh small{display:block;font-size:.82em;font-weight:600;letter-spacing:.08em;color:#8a8178;margin-top:2px}
-.card-index{font-size:11px;color:#777;margin:10px 2px 0}
-.scanned{max-width:620px;margin:0 auto;padding:clamp(34px,9vh,86px) 20px 48px}
-.scan-heading{display:flex;align-items:center;gap:12px;margin-bottom:34px}
-.scan-brand-mark{width:42px;height:42px;border:2px solid var(--red);border-radius:13px;display:grid;place-items:center;color:var(--red);font-size:18px;font-weight:900}
-.scan-brand-name{font-size:15px;font-weight:900;letter-spacing:.12em}
-.scan-brand-sub{font-size:10px;color:#777;letter-spacing:.18em;margin-top:4px}
-.scan-content{padding:0 2px}
-.scan-kicker{font-size:11px;font-weight:800;letter-spacing:.16em;color:#777;text-transform:uppercase}
-.scan-state{display:inline-flex;align-items:center;gap:7px;margin-top:22px;padding:7px 11px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em}
-.scan-state-dot{width:7px;height:7px;border-radius:50%}
-.scan-state.is-red{background:#fde8e8;color:#a51f2d}
-.scan-state.is-red .scan-state-dot{background:#c52d3b}
-.scan-state.is-green{background:#e5f6eb;color:#187544}
-.scan-state.is-green .scan-state-dot{background:#239b5a}
-.scan-number-label{margin-top:30px;font-size:11px;color:#777;font-weight:800;letter-spacing:.18em}
-.scan-number{font-size:clamp(54px,13vw,82px);line-height:.98;font-weight:900;letter-spacing:.015em;color:var(--red);font-variant-numeric:tabular-nums;margin-top:8px}
-.scan-divider{height:1px;background:#e7e2dc;margin:27px 0 22px}
-.scan-name-label{font-size:10px;color:#777;font-weight:800;letter-spacing:.17em}
-.scan-name{font-size:clamp(20px,5vw,27px);font-weight:800;line-height:1.2;margin-top:8px;overflow-wrap:anywhere}
-.scan-message{font-size:14px;line-height:1.65;color:#626262;margin-top:15px;max-width:480px}
-.scan-footer{display:flex;align-items:center;gap:9px;margin-top:34px}
-.scan-shield{width:23px;height:26px;flex:0 0 auto}
-.scan-fresh{font-size:10px;font-weight:800;letter-spacing:.1em;color:#61584e;line-height:1.15}
-.scan-fresh small{display:block;font-size:9px;font-weight:600;letter-spacing:.08em;color:#8a8178;margin-top:3px}
-.scan-accent{height:5px;width:94px;border-radius:99px;background:linear-gradient(90deg,var(--red) 0 58%,var(--yellow) 58%);margin-top:36px}
-.hidden{display:none!important}
-@media(max-width:520px){.toolbar{align-items:flex-start}.toolbar h1{font-size:15px}.toolbar p{max-width:230px}.card-shell{padding:9px}.cards{grid-template-columns:1fr}}
-@media print{
- @page{size:A4 portrait;margin:12mm}
- body{background:#fff}
- .toolbar,.card-index,.screen-only{display:none!important}
- main{max-width:none;padding:0}
- .cards{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
- .card-shell{padding:0;border:0;border-radius:0;box-shadow:none;break-inside:avoid}
- .card{width:85.6mm;height:54mm;aspect-ratio:auto;border-radius:3.2mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .qr{width:25mm}
-}
+:root{--bg:#f4f4f5;--paper:#fff;--ink:#171719;--muted:#77777e;--line:#e7e7ea;--red:#a91f32;--red2:#7e1726;--gold:#e6b833;--green:#168653;--shadow:0 12px 34px #1717190c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{border:0;border-radius:11px;padding:12px 16px;background:var(--red);color:#fff;font-weight:750;cursor:pointer;min-height:44px}button:hover{filter:brightness(1.06)}button:disabled{opacity:.55;cursor:wait}.secondary{background:#f0eff1;color:#28272a;border:1px solid var(--line)}.dark{background:#242326}.danger{background:#fff0f0;color:#a51e2e;border:1px solid #f2c8cc}.gold{background:#f8edca;color:#684d0a;border:1px solid #eddb9b}.full{width:100%}.hidden{display:none!important}
+header{background:linear-gradient(115deg,#171719,#2c2022 70%,#5d1e2a);color:#fff;padding:23px max(18px,calc((100% - 1120px)/2));border-bottom:4px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:13px}.mark{width:44px;height:44px;border:1.5px solid #e6b833;border-radius:13px;display:grid;place-items:center;color:#f3cf65;font-weight:950;font-size:20px}.brand h1{font-size:16px;letter-spacing:.13em;margin:0}.brand p{margin:3px 0 0;color:#d7c9ca;font-size:11px;letter-spacing:.16em}
+main{max-width:1120px;margin:24px auto;padding:0 18px 60px}.login-wrap{max-width:440px;margin:7vh auto;background:var(--paper);padding:28px;border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}
+h2{font-size:20px;margin:0 0 6px}h3{font-size:15px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.eyebrow{font-size:10px;letter-spacing:.16em;font-weight:850;color:var(--muted);text-transform:uppercase}
+input,select{width:100%;padding:12px 13px;border:1px solid #d9d9de;border-radius:10px;background:#fff;color:var(--ink);margin:6px 0 13px;min-height:45px}label{display:block;font-size:12px;font-weight:750;margin-top:9px}.status{min-height:20px;color:var(--red);font-size:13px;white-space:pre-wrap}.status.ok{color:var(--green)}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.topline p{margin:4px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat,.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:16px}.stat strong{display:block;font-size:25px;letter-spacing:-.04em}.stat span{font-size:11px;color:var(--muted);font-weight:700}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(290px,.7fr);gap:16px;align-items:start}.panel{padding:19px;margin-bottom:15px}.searchbar{display:flex;gap:9px;align-items:center}.searchbar input{margin:0;flex:1}
+.list{display:grid;gap:8px;margin-top:13px}.member{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;justify-content:space-between}.member.selected{border-color:var(--red);background:#fff9f9}.member-info{min-width:0;flex:1}.member-info strong{display:block;overflow-wrap:anywhere}.member-info small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.tag{display:inline-flex;align-items:center;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:850;background:#f0eff1;color:#5e5d62;white-space:nowrap}.tag.green{background:#e5f6ed;color:#147447}.tag.yellow{background:#fff5d9;color:#7d5b00}.tag.red{background:#ffeded;color:#a21c2d}
+.empty{padding:24px;text-align:center;border:1px dashed #d8d6db;border-radius:12px;color:var(--muted);font-size:13px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.wide{grid-column:1/-1}
+.member-card{background:linear-gradient(135deg,#181719,#451b25 75%,#8d2636);color:#fff;border:1px solid #9e5860;border-radius:16px;padding:18px;min-height:180px;position:relative;overflow:hidden}.member-card:after{content:"";position:absolute;width:170px;height:170px;border:18px solid #e6b83344;border-radius:50%;right:-70px;bottom:-100px}.card-brand{font-size:12px;font-weight:950;letter-spacing:.12em;color:#f2d17b}.card-number{font-size:30px;font-weight:950;letter-spacing:.04em;margin:22px 0 3px}.card-name{font-weight:750;font-size:14px}.card-points{margin-top:12px;font-size:11px;color:#f1dfe0}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.actions button{font-size:12px;padding:10px}.notice{background:#fff8e4;border:1px solid #f0dfac;color:#65501a;border-radius:11px;padding:12px;font-size:12px;line-height:1.5;margin-top:12px}
+hr{border:0;border-top:1px solid var(--line);margin:17px 0}.micro{font-size:11px;color:var(--muted);line-height:1.5}.footer{text-align:center;color:#9a989e;font-size:11px;margin-top:24px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.panel{padding:15px}.member{align-items:flex-start}.member button{padding:9px 11px;font-size:11px}}
+@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.searchbar{align-items:stretch}.searchbar button{padding:10px}.actions{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header class="toolbar" id="toolbar">
- <div><h1>EL TACONAZO CLUB · TARJETAS FÍSICAS</h1><p>Tres tarjetas independientes. Sin conexión al sistema digital de puntos.</p></div>
- <button type="button" onclick="window.print()">Imprimir tarjetas</button>
-</header>
+<header><div class="brand"><div class="mark">T</div><div><h1>EL TACONAZO CLUB</h1><p>GESTIÓN DE SOCIOS Y TARJETAS</p></div></div></header>
 <main>
- <section id="printView" class="cards" aria-label="Tarjetas físicas">
-  <article class="card-shell"><div class="card" data-card="0001">
-   <div class="brand"><div class="brand-mark">T</div><div class="brand-name">EL TACONAZO<span>CLUB</span></div></div>
-   <div class="card-main"><div class="member"><div class="eyebrow">IDENTIFICACIÓN DE SOCIO</div><div class="member-label">SOCIO</div><div class="member-number">0001</div><div class="member-name"></div></div><div class="qr-side"><div class="qr" id="qr-0001"></div><div class="qr-caption">ESCANEA PARA IDENTIFICAR TU TARJETA</div></div></div>
-   <div class="card-foot"><svg class="shield" viewBox="0 0 24 27" aria-hidden="true"><path d="M12 1.5 21 5v7.1c0 6.1-3.8 10.2-9 13.2-5.2-3-9-7.1-9-13.2V5z" fill="#fff" stroke="#a91f32" stroke-width="1.8"/><path d="m7.5 13.3 3 3 6-6" fill="none" stroke="#e5b52c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="fresh">TACO RECIÉN SALIDO<small>INSIGNIA DE HIGIENE</small></div></div>
-  </div><div class="card-index">Tarjeta física · Socio 0001</div></article>
-  <article class="card-shell"><div class="card" data-card="0002">
-   <div class="brand"><div class="brand-mark">T</div><div class="brand-name">EL TACONAZO<span>CLUB</span></div></div>
-   <div class="card-main"><div class="member"><div class="eyebrow">IDENTIFICACIÓN DE SOCIO</div><div class="member-label">SOCIO</div><div class="member-number">0002</div><div class="member-name"></div></div><div class="qr-side"><div class="qr" id="qr-0002"></div><div class="qr-caption">ESCANEA PARA IDENTIFICAR TU TARJETA</div></div></div>
-   <div class="card-foot"><svg class="shield" viewBox="0 0 24 27" aria-hidden="true"><path d="M12 1.5 21 5v7.1c0 6.1-3.8 10.2-9 13.2-5.2-3-9-7.1-9-13.2V5z" fill="#fff" stroke="#a91f32" stroke-width="1.8"/><path d="m7.5 13.3 3 3 6-6" fill="none" stroke="#e5b52c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="fresh">TACO RECIÉN SALIDO<small>INSIGNIA DE HIGIENE</small></div></div>
-  </div><div class="card-index">Tarjeta física · Socio 0002</div></article>
-  <article class="card-shell"><div class="card" data-card="0003">
-   <div class="brand"><div class="brand-mark">T</div><div class="brand-name">EL TACONAZO<span>CLUB</span></div></div>
-   <div class="card-main"><div class="member"><div class="eyebrow">IDENTIFICACIÓN DE SOCIO</div><div class="member-label">SOCIO</div><div class="member-number">0003</div><div class="member-name"></div></div><div class="qr-side"><div class="qr" id="qr-0003"></div><div class="qr-caption">ESCANEA PARA IDENTIFICAR TU TARJETA</div></div></div>
-   <div class="card-foot"><svg class="shield" viewBox="0 0 24 27" aria-hidden="true"><path d="M12 1.5 21 5v7.1c0 6.1-3.8 10.2-9 13.2-5.2-3-9-7.1-9-13.2V5z" fill="#fff" stroke="#a91f32" stroke-width="1.8"/><path d="m7.5 13.3 3 3 6-6" fill="none" stroke="#e5b52c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="fresh">TACO RECIÉN SALIDO<small>INSIGNIA DE HIGIENE</small></div></div>
-  </div><div class="card-index">Tarjeta física · Socio 0003</div></article>
- </section>
- <section id="scanView" class="scanned hidden">
-  <header class="scan-heading">
-   <div class="scan-brand-mark">T</div>
-   <div><div class="scan-brand-name">EL TACONAZO CLUB</div><div class="scan-brand-sub">IDENTIFICACIÓN DE SOCIO</div></div>
-  </header>
-  <div class="scan-content">
-   <div class="scan-kicker">Tu tarjeta física fue reconocida</div>
-   <div class="scan-state" id="scanState"><span class="scan-state-dot"></span><span id="scanStateText">TARJETA IDENTIFICADA</span></div>
-   <div class="scan-number-label">NÚMERO DE SOCIO</div>
-   <div class="scan-number" id="scanNumber">0001</div>
-   <div class="scan-divider"></div>
-   <div class="scan-name-label">TITULAR</div>
-   <div class="scan-name" id="scanName">Pendiente de asignar</div>
-   <p class="scan-message" id="scanMessage">Esta pantalla identifica el número de tu tarjeta física.</p>
-   <div class="scan-footer">
-    <svg class="scan-shield" viewBox="0 0 24 27" aria-hidden="true"><path d="M12 1.5 21 5v7.1c0 6.1-3.8 10.2-9 13.2-5.2-3-9-7.1-9-13.2V5z" fill="#fff" stroke="#a91f32" stroke-width="1.8"/><path d="m7.5 13.3 3 3 6-6" fill="none" stroke="#e5b52c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div class="scan-fresh">TACO RECIÉN SALIDO<small>INSIGNIA DE HIGIENE</small></div>
-   </div>
-   <div class="scan-accent"></div>
-  </div>
- </section>
- <p class="screen-only" id="qrError" style="text-align:center;color:#8b2635;font-size:12px"></p>
+<section id="login" class="login-wrap">
+ <div class="eyebrow">Acceso privado</div><h2>Panel de tarjetas</h2><p class="muted">Entra con la cuenta de administrador de EL TACONAZO CLUB.</p>
+ <form id="loginForm"><label for="email">Correo del administrador</label><input id="email" type="email" autocomplete="username" required><label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" required><button class="full" id="loginBtn">Entrar al panel</button></form>
+ <p id="loginStatus" class="status"></p>
+</section>
+<section id="app" class="hidden">
+ <div class="topline"><div><div class="eyebrow">Administración</div><h2>Socios y tarjetas</h2><p class="muted" id="sessionLabel">Conectado</p></div><button class="secondary" id="logout">Cerrar sesión</button></div>
+ <div class="stats"><div class="stat"><strong id="totalMembers">0</strong><span>SOCIOS EN FIREBASE</span></div><div class="stat"><strong id="withCard">0</strong><span>CON TARJETA</span></div><div class="stat"><strong id="pending">0</strong><span>PENDIENTES DE ACTIVAR</span></div></div>
+ <div class="layout">
+  <section class="panel">
+   <div class="topline"><div><h3>Buscar socio</h3><p class="muted">Consulta los socios que ya existen en la base de datos.</p></div><button class="secondary" id="refresh">Actualizar</button></div>
+   <div class="searchbar"><input id="search" placeholder="Nombre, teléfono o número de socio"><button id="clearSearch" class="secondary">Limpiar</button></div>
+   <div id="members" class="list"><div class="empty">Cargando socios…</div></div>
+  </section>
+  <aside>
+   <section class="panel">
+    <h3>Registrar nuevo socio</h3><p class="muted">Captura los datos que tú proporciones. Los puntos se guardan como saldo inicial y acumulado.</p>
+    <form id="newMember">
+     <label for="newName">Nombre completo</label><input id="newName" required minlength="3" maxlength="100" placeholder="Nombre y apellidos">
+     <div class="formgrid"><div><label for="newSex">Sexo</label><select id="newSex" required><option value="">Seleccionar</option><option value="Hombre">Hombre</option><option value="Mujer">Mujer</option><option value="No especificado">Prefiere no decirlo</option></select></div><div><label for="newPhone">WhatsApp (10 dígitos)</label><input id="newPhone" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="4431234567" required></div></div>
+     <label for="newPoints">Puntos actuales</label><input id="newPoints" type="number" min="0" max="100000" step="1" value="0" required>
+     <button class="full" id="createMember">Registrar socio</button>
+    </form><p id="newStatus" class="status"></p>
+   </section>
+   <section class="panel" id="detailPanel">
+    <div class="eyebrow">Ficha del socio</div><h3 id="detailTitle">Selecciona un socio</h3>
+    <div id="detailEmpty" class="empty">Al seleccionar un socio podrás asignarle una tarjeta y preparar su mensaje de activación.</div>
+    <div id="detail" class="hidden">
+     <div class="member-card"><div class="card-brand">EL TACONAZO CLUB</div><div class="eyebrow" style="color:#e8c9ca;margin-top:20px">NÚMERO DE SOCIO</div><div id="cardNumber" class="card-number">—</div><div id="cardName" class="card-name">—</div><div id="cardPoints" class="card-points">— puntos</div></div>
+     <p id="detailMeta" class="micro"></p>
+     <label for="cardCode">Identificador de tarjeta</label><input id="cardCode" placeholder="TC-000001">
+     <div class="actions"><button id="assignCard">Asignar tarjeta</button><button id="activateCard" class="gold">Marcar activada</button></div>
+     <hr>
+     <h3>Invitación por WhatsApp</h3><p class="micro">Prepara el mensaje personalizado y ábrelo en WhatsApp Business para enviarlo manualmente.</p>
+     <button id="whatsapp" class="full" style="background:#168653">Preparar mensaje de activación</button>
+     <p class="micro" id="whatsappHelp"></p>
+     <p id="detailStatus" class="status"></p>
+    </div>
+   </section>
+  </aside>
+ </div>
+ <div class="notice"><strong>Importante sobre los botones de WhatsApp:</strong> este panel prepara el mensaje para enviarlo desde WhatsApp Business. Los botones reales «Sí, quiero activarla» y «No soy yo», con recepción automática de la respuesta, requieren WhatsApp Business Platform (Cloud API), una plantilla aprobada o un mensaje interactivo dentro de la ventana permitida, y un webhook seguro. Esta página todavía no envía mensajes API ni activa tarjetas por una respuesta automática.</div>
+ <p class="footer">EL TACONAZO CLUB · Datos administrados en Firebase</p>
+</section>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>
-/* Para asignar un nombre, se actualiza únicamente este registro.
-   Los QR y los números de socio no cambian. */
-const SOCIOS = {
- "0001": "Emiliano Ríos Juárez",
- "0002": "",
- "0003": ""
-};
-const SALCEADO = {"0001": "Tío Luis"};
-const ids=Object.keys(SOCIOS);
-const params=new URLSearchParams(location.search);
-const socio=params.get("socio");
-const esSalceado=params.get("tipo")==="salceado";
-if(socio){
- const id=(esSalceado?Object.keys(SALCEADO):ids).includes(socio)?socio:null;
- const state=document.getElementById("scanState");
- const stateText=document.getElementById("scanStateText");
- document.getElementById("toolbar").classList.add("hidden");
- document.getElementById("printView").classList.add("hidden");
- document.getElementById("scanView").classList.remove("hidden");
- if(!id){
-  state.className="scan-state is-red";
-  stateText.textContent="TARJETA NO IDENTIFICADA";
-  document.getElementById("scanNumber").textContent="----";
-  document.getElementById("scanName").textContent="No disponible";
-  document.getElementById("scanMessage").textContent="No encontramos este número de socio. Revisa el código QR o consulta al personal de El Taconazo.";
- }else{
-  document.getElementById("scanNumber").textContent=id;
-  const name=(esSalceado?SALCEADO[id]:SOCIOS[id]).trim();
-  if(esSalceado){document.querySelector(".scan-brand-sub").textContent="TAQUITO BIEN SALCEADO · IDENTIFICACIÓN DE SOCIO";document.querySelector(".scan-fresh").firstChild.textContent="TAQUITO BIEN SALCEADO";}
-  if(name){
-   state.className="scan-state is-green";
-   stateText.textContent="TARJETA RECONOCIDA";
-   document.getElementById("scanMessage").textContent="Esta tarjeta física está asignada a "+name+". Conserva este número de socio para identificar tu tarjeta.";
-  }else{
-   state.className="scan-state is-red";
-   stateText.textContent="TARJETA NO IDENTIFICADA";
-   document.getElementById("scanMessage").textContent="Esta tarjeta física corresponde al socio "+id+", pero todavía no tiene un titular asignado. Consulta al personal de El Taconazo.";
-  }
-  document.getElementById("scanName").textContent=name||"Pendiente de asignar";
- }
-}else{
- if(typeof QRCode==="undefined"){
-  document.getElementById("qrError").textContent="No se pudo cargar el generador de QR. Revisa tu conexión e intenta actualizar la página.";
- }else{
-  ids.forEach(id=>{
-   const target=new URL(location.href);
-   target.search="";
-   target.hash="";
-   target.searchParams.set("socio",id);
-   new QRCode(document.getElementById("qr-"+id),{
-    text:target.toString(),width:240,height:240,colorDark:"#111111",colorLight:"#ffffff",
-    correctLevel:QRCode.CorrectLevel.H
-   });
-  });
- }
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getFirestore,collection,doc,getDocs,setDoc,updateDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+const firebaseConfig={apiKey:'AIzaSyBxTxXVlZqTQ3Q8l5j0EeYjUmXAYNMPv48',authDomain:'el-taconazo-club.firebaseapp.com',projectId:'el-taconazo-club',storageBucket:'el-taconazo-club.firebasestorage.app',messagingSenderId:'121359031744',appId:'1:121359031744:web:a1198253c9c8b974f7fc25'};
+const ADMIN_UID='dcsBM3u1olbkooOwUW1UIA02Sip1';
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
+let socios=[],selected=null,busy=false;
+const ranks=[[0,1],[50,2],[120,3],[220,4],[350,5],[500,6],[700,7],[950,8],[1250,9],[1600,10],[2100,11],[3000,12]];
+const norm=s=>String(s||'').trim().toLocaleLowerCase('es-MX').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const points=n=>Number.isSafeInteger(n)&&n>=0?n:0;
+const fmt=n=>Number(n||0).toLocaleString('es-MX');
+const status=(id,msg,ok=false)=>{$(id).textContent=msg;$(id).classList.toggle('ok',ok)};
+function rank(p){let n=1;for(const [v,l] of ranks)if(p>=v)n=l;return n}
+function showLogin(){ $('login').classList.remove('hidden');$('app').classList.add('hidden')}
+function showApp(user){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('sessionLabel').textContent='Sesión: '+(user.email||'Administrador')}
+function checkAdmin(){if(auth.currentUser?.uid!==ADMIN_UID)throw Error('Acceso solo para administrador.')}
+function cardId(c){return String(c.tarjetaId||'').trim().toUpperCase()}
+function cardState(c){return c.tarjetaEstado|| (cardId(c)?'pendiente':'sin_tarjeta')}
+function stateLabel(c){const s=cardState(c);if(s==='activa')return ['Activa','green'];if(s==='pendiente')return ['Pendiente','yellow'];return ['Sin tarjeta','red']}
+function render(){
+ const q=norm($('search').value);
+ const matches=socios.filter(c=>!q||norm(c.nombre).includes(q)||String(c.telefono||'').includes(q)||norm(c.id).includes(q)||norm(cardId(c)).includes(q));
+ $('members').replaceChildren();
+ if(!matches.length){const e=document.createElement('div');e.className='empty';e.innerHTML='<strong>Socio no detectado</strong><br>No encontramos coincidencias en los socios registrados.';$('members').append(e)}
+ matches.forEach(c=>{
+  const row=document.createElement('div');row.className='member'+(selected?.id===c.id?' selected':'');
+  const info=document.createElement('div');info.className='member-info';
+  const name=document.createElement('strong');name.textContent=c.nombre||'Socio sin nombre';
+  const small=document.createElement('small');small.textContent=(cardId(c)||'Sin tarjeta asignada')+' · '+fmt(points(c.puntos))+' puntos · '+(c.telefono||'Sin teléfono');
+  const [label,color]=stateLabel(c);const tag=document.createElement('span');tag.className='tag '+color;tag.textContent=label;
+  info.append(name,small);row.append(info,tag);
+  const b=document.createElement('button');b.className='secondary';b.textContent='Ver ficha';b.onclick=()=>select(c.id);row.append(b);$('members').append(row);
+ });
+ $('totalMembers').textContent=socios.length;
+ $('withCard').textContent=socios.filter(c=>cardId(c)).length;
+ $('pending').textContent=socios.filter(c=>cardId(c)&&cardState(c)!=='activa').length;
 }
+async function load(){
+ checkAdmin();status('detailStatus','');const snap=await getDocs(collection(db,'clientes'));
+ socios=snap.docs.map(d=>({id:d.id,...d.data()})).filter(c=>!c.vinculadoA);
+ socios.sort((a,b)=>String(a.nombre||'').localeCompare(String(b.nombre||''),'es'));
+ render();
+ if(selected){const current=socios.find(c=>c.id===selected.id);if(current)select(current.id);else{selected=null;$('detail').classList.add('hidden');$('detailEmpty').classList.remove('hidden')}}
+}
+function select(id){
+ selected=socios.find(c=>c.id===id);if(!selected)return;
+ $('detailEmpty').classList.add('hidden');$('detail').classList.remove('hidden');
+ const code=cardId(selected);$('detailTitle').textContent=selected.nombre||'Socio';
+ $('cardNumber').textContent=code||'PENDIENTE';$('cardName').textContent=selected.nombre||'Sin nombre';
+ $('cardPoints').textContent=fmt(points(selected.puntos))+' puntos disponibles · Nivel '+rank(points(selected.puntosAcumulados??selected.puntos));
+ $('detailMeta').textContent='Teléfono: '+(selected.telefono||'No registrado')+' · '+(selected.sexo||'Sexo no especificado')+' · Estado: '+(cardState(selected)==='activa'?'Activa':cardState(selected)==='pendiente'?'Pendiente de activación':'Sin tarjeta');
+ $('cardCode').value=code;$('activateCard').disabled=!code||cardState(selected)==='activa';
+ $('activateCard').textContent=cardState(selected)==='activa'?'Tarjeta activada':'Marcar activada';
+ $('whatsappHelp').textContent=selected.telefono?'Se abrirá el chat con '+selected.telefono+'. Revisa el destinatario y pulsa Enviar.':'Este socio no tiene teléfono registrado.';
+ status('detailStatus','');render();
+}
+async function createMember(e){
+ e.preventDefault();if(busy)return;busy=true;$('createMember').disabled=true;
+ try{
+  checkAdmin();const nombre=$('newName').value.trim().replace(/\s+/g,' '),telefono=$('newPhone').value.replace(/\D/g,''),sexo=$('newSex').value,puntos=Number($('newPoints').value);
+  if(nombre.length<3)throw Error('Escribe el nombre completo.');
+  if(!/^\d{10}$/.test(telefono))throw Error('El WhatsApp debe tener 10 dígitos.');
+  if(!sexo)throw Error('Selecciona el sexo o «Prefiere no decirlo».');
+  if(!Number.isSafeInteger(puntos)||puntos<0||puntos>100000)throw Error('Los puntos deben ser un número entero válido.');
+  if(socios.some(c=>c.telefono===telefono)&&!confirm('Este teléfono ya aparece en otro socio. ¿Confirmas que es otra persona?'))return;
+  const ref=doc(collection(db,'clientes'));
+  await setDoc(ref,{nombre,telefono,sexo,correo:'',puntos,puntosAcumulados:puntos,visitas:0,nivel:rank(puntos),fechaRegistro:serverTimestamp(),premiosCanjeados:[],origen:'personal',tarjetaEstado:'sin_tarjeta'});
+  $('newMember').reset();$('newPoints').value='0';await load();select(ref.id);status('newStatus','Socio registrado correctamente.',true);
+ }catch(err){status('newStatus','No se pudo registrar: '+(err.message||'Error de Firebase'))}
+ finally{busy=false;$('createMember').disabled=false}
+}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginBtn').disabled=true;status('loginStatus','Iniciando sesión…');try{const r=await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value);if(r.user.uid!==ADMIN_UID){await signOut(auth);throw Error('Esta cuenta no tiene permisos de administrador.')}}catch(err){status('loginStatus',err.message||'No se pudo iniciar sesión.')}finally{$('loginBtn').disabled=false}});
+onAuthStateChanged(auth,async user=>{if(!user){showLogin();socios=[];selected=null;return}if(user.uid!==ADMIN_UID){await signOut(auth);showLogin();status('loginStatus','Esta cuenta no tiene permisos de administrador.');return}showApp(user);try{await load()}catch(err){status('detailStatus','No se pudieron cargar los socios: '+(err.message||'Error'))}});
+$('logout').onclick=()=>signOut(auth);$('refresh').onclick=async()=>{try{await load()}catch(e){status('detailStatus',e.message)}};
+$('search').addEventListener('input',render);$('clearSearch').onclick=()=>{$('search').value='';render()};
+$('newMember').addEventListener('submit',createMember);
+$('assignCard').onclick=async()=>{
+ try{checkAdmin();if(!selected)throw Error('Selecciona un socio.');const code=$('cardCode').value.trim().toUpperCase();
+ if(!/^TC-\d{6}$/.test(code))throw Error('Usa el formato TC-000001 (seis dígitos).');
+ if(socios.some(c=>c.id!==selected.id&&cardId(c)===code))throw Error('Ese número de tarjeta ya está asignado a otro socio.');
+ await updateDoc(doc(db,'clientes',selected.id),{tarjetaId:code,tarjetaEstado:'pendiente',tarjetaAsignadaEn:serverTimestamp()});
+ await load();status('detailStatus','Tarjeta '+code+' asignada. Falta confirmar su activación.',true);
+ }catch(e){status('detailStatus','No se pudo asignar: '+(e.message||'Error'))}
+};
+$('activateCard').onclick=async()=>{
+ try{checkAdmin();if(!selected||!cardId(selected))throw Error('Primero asigna una tarjeta.');if(!confirm('¿Confirmas que el cliente verificó su identidad y aceptó activar esta tarjeta?'))return;
+ await updateDoc(doc(db,'clientes',selected.id),{tarjetaEstado:'activa',tarjetaActivadaEn:serverTimestamp()});
+ await load();status('detailStatus','Tarjeta activada correctamente.',true);
+ }catch(e){status('detailStatus','No se pudo activar: '+(e.message||'Error'))}
+};
+$('whatsapp').onclick=()=>{
+ if(!selected||!selected.telefono){status('detailStatus','Primero registra el teléfono del socio.');return}
+ const phone='52'+String(selected.telefono).replace(/\D/g,'');
+ const code=cardId(selected)||'pendiente de asignar';
+ const message='¡Hola, '+(selected.nombre||'')+'! 👋\\n\\nTe contactamos de EL TACONAZO CLUB para confirmar la activación de tu tarjeta de socio '+code+'.\\n\\n¿Reconoces este registro y deseas activar tu tarjeta?\\n\\nResponde: SÍ, QUIERO ACTIVARLA\\nO: NO SOY YO\\n\\nSi no reconoces este registro, no compartas datos personales y avísanos por este medio. ¡Gracias por formar parte del Club! 🌮';
+ const url='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
+ window.open(url,'_blank','noopener,noreferrer');
+ status('detailStatus','Mensaje preparado. Verifica el chat y envíalo desde WhatsApp Business.',true);
+};
 </script>
 </body>
 </html>
